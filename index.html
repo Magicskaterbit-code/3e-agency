@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title> 3E — Agència de Viatges</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --sand: #F5EFE0;
+    --sand-dark: #E8DFC8;
+    --ink: #1A1410;
+    --ink-soft: #4A3F35;
+    --accent: #C4562A;
+    --accent-light: #F0C9B8;
+    --white: #FDFAF5;
+    --muted: #8A7B6E;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--white);
+    color: var(--ink);
+    font-size: 16px;
+    line-height: 1.6;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.25rem 4rem;
+    background: rgba(253, 250, 245, 0.92);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--sand-dark);
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    letter-spacing: 0.04em;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--accent); font-style: italic; }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a {
+    text-decoration: none; font-size: 0.85rem; font-weight: 400;
+    color: var(--ink-soft); letter-spacing: 0.08em; text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--accent); }
+  .nav-cta {
+    background: var(--ink); color: var(--white) !important;
+    padding: 0.5rem 1.4rem; border-radius: 2px;
+    transition: background 0.2s !important;
+  }
+  .nav-cta:hover { background: var(--accent) !important; color: var(--white) !important; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid; grid-template-columns: 1fr 1fr;
+    padding-top: 80px;
+  }
+  .hero-text {
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 5rem 4rem 5rem 4rem;
+    background: var(--white);
+  }
+  .hero-eyebrow {
+    font-size: 0.75rem; font-weight: 500; letter-spacing: 0.2em;
+    text-transform: uppercase; color: var(--accent);
+    margin-bottom: 1.5rem;
+  }
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.8rem, 5vw, 4.5rem);
+    line-height: 1.08;
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+  }
+  .hero-title em { font-style: italic; color: var(--accent); }
+  .hero-subtitle {
+    font-size: 1.05rem; color: var(--ink-soft); line-height: 1.75;
+    max-width: 420px; margin-bottom: 2.5rem;
+  }
+  .hero-actions { display: flex; gap: 1rem; align-items: center; }
+  .btn-primary {
+    background: var(--accent); color: var(--white);
+    padding: 0.85rem 2rem; border: none; border-radius: 2px;
+    font-size: 0.9rem; font-weight: 500; cursor: pointer;
+    letter-spacing: 0.03em; text-decoration: none;
+    transition: background 0.2s, transform 0.15s;
+    display: inline-block;
+  }
+  .btn-primary:hover { background: #A8431E; transform: translateY(-1px); }
+  .btn-ghost {
+    color: var(--ink-soft); font-size: 0.9rem;
+    text-decoration: none; display: flex; align-items: center; gap: 0.4rem;
+    transition: color 0.2s;
+  }
+  .btn-ghost:hover { color: var(--ink); }
+  .btn-ghost::after { content: '→'; }
+  .hero-image {
+    background: var(--sand);
+    position: relative; overflow: hidden;
+    display: flex; align-items: flex-end;
+  }
+  .hero-image-inner {
+    width: 100%; height: 100%;
+    background: linear-gradient(160deg, #8BA7C2 0%, #5C7A96 35%, #2D4F6A 70%, #1A3045 100%);
+    position: relative;
+    display: flex; align-items: flex-end;
+    padding: 3rem;
+  }
+  /* SVG illustration overlay in hero */
+  .hero-illustration {
+    position: absolute; inset: 0;
+    display: flex; align-items: center; justify-content: center;
+    opacity: 0.15;
+  }
+  .hero-stat {
+    position: relative; z-index: 2;
+    background: rgba(253,250,245,0.12);
+    border: 1px solid rgba(253,250,245,0.25);
+    padding: 1.5rem 2rem;
+    backdrop-filter: blur(4px);
+    border-radius: 4px;
+  }
+  .hero-stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem; font-weight: 700;
+    color: var(--white); line-height: 1;
+  }
+  .hero-stat-label {
+    font-size: 0.8rem; color: rgba(253,250,245,0.7);
+    letter-spacing: 0.1em; text-transform: uppercase;
+    margin-top: 0.4rem;
+  }
+  .hero-badges {
+    position: absolute; top: 2.5rem; right: 2.5rem; z-index: 2;
+    display: flex; flex-direction: column; gap: 0.75rem;
+  }
+  .badge {
+    background: rgba(253,250,245,0.15);
+    border: 1px solid rgba(253,250,245,0.3);
+    color: var(--white); padding: 0.4rem 0.9rem;
+    font-size: 0.75rem; border-radius: 30px;
+    backdrop-filter: blur(4px);
+  }
+
+  /* SECTION SHARED */
+  section { padding: 7rem 4rem; }
+  .section-label {
+    font-size: 0.72rem; font-weight: 500; letter-spacing: 0.2em;
+    text-transform: uppercase; color: var(--accent);
+    margin-bottom: 0.75rem;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 3.5vw, 2.8rem);
+    font-weight: 700; line-height: 1.15;
+    margin-bottom: 1rem;
+  }
+  .section-desc {
+    color: var(--ink-soft); max-width: 560px; line-height: 1.75;
+    margin-bottom: 3rem; font-size: 0.97rem;
+  }
+
+  /* TRIPS */
+  .trips { background: var(--white); }
+  .trips-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: auto auto;
+    gap: 1.5rem;
+  }
+  .trip-card {
+    border: 1px solid var(--sand-dark);
+    border-radius: 4px;
+    overflow: hidden;
+    background: var(--white);
+    transition: transform 0.25s, box-shadow 0.25s;
+    cursor: pointer;
+  }
+  .trip-card:hover { transform: translateY(-4px); box-shadow: 0 12px 36px rgba(26,20,16,0.1); }
+  .trip-card.featured {
+    grid-column: span 2;
+  }
+  .trip-img {
+    width: 100%; aspect-ratio: 4/3;
+    object-fit: cover; display: block;
+    position: relative;
+  }
+  .trip-img-placeholder {
+    width: 100%; aspect-ratio: 4/3;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 4rem; position: relative;
+  }
+  .trip-card.featured .trip-img-placeholder { aspect-ratio: 16/7; }
+  .trip-body { padding: 1.5rem; }
+  .trip-region {
+    font-size: 0.7rem; font-weight: 500; letter-spacing: 0.15em;
+    text-transform: uppercase; color: var(--muted);
+    margin-bottom: 0.4rem;
+  }
+  .trip-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.25rem; font-weight: 700;
+    margin-bottom: 0.5rem; line-height: 1.25;
+  }
+  .trip-card.featured .trip-name { font-size: 1.6rem; }
+  .trip-desc {
+    font-size: 0.88rem; color: var(--ink-soft);
+    line-height: 1.65; margin-bottom: 1.2rem;
+  }
+  .trip-meta {
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 0.5rem;
+  }
+  .trip-duration {
+    font-size: 0.8rem; color: var(--muted);
+    display: flex; align-items: center; gap: 0.3rem;
+  }
+  .trip-price {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem; font-weight: 700; color: var(--ink);
+  }
+  .trip-price span { font-size: 0.75rem; font-family: 'Inter', sans-serif; font-weight: 400; color: var(--muted); }
+  .trip-tag {
+    display: inline-block;
+    background: var(--accent-light); color: #7A2E14;
+    font-size: 0.7rem; font-weight: 500; letter-spacing: 0.06em;
+    text-transform: uppercase; padding: 0.25rem 0.65rem;
+    border-radius: 2px; margin-bottom: 0.75rem;
+  }
+
+  /* Destinations color themes */
+  .dest-1 { background: linear-gradient(135deg, #1B4F72, #2E86C1, #5DADE2, #AED6F1); }
+  .dest-2 { background: linear-gradient(135deg, #4A2040, #8E4585, #C39BD3, #F1D8F0); }
+  .dest-3 { background: linear-gradient(135deg, #1E5631, #27AE60, #82E0AA, #D5F5E3); }
+  .dest-4 { background: linear-gradient(135deg, #7D5A00, #C8940C, #F9E07A, #FFF8DC); }
+  .dest-5 { background: linear-gradient(135deg, #3B1919, #922B21, #E74C3C, #F1948A); }
+
+  .dest-icon {
+    font-size: 3.5rem;
+    filter: drop-shadow(0 4px 12px rgba(0,0,0,0.3));
+  }
+
+  /* WHY US */
+  .why { background: var(--sand); }
+  .why-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; }
+  .why-item { }
+  .why-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 3rem; font-weight: 700; color: var(--accent);
+    line-height: 1; margin-bottom: 0.75rem;
+  }
+  .why-title {
+    font-weight: 500; font-size: 1rem; margin-bottom: 0.5rem;
+  }
+  .why-desc { font-size: 0.88rem; color: var(--ink-soft); line-height: 1.7; }
+
+  /* TESTIMONIAL */
+  .testimonial {
+    background: var(--ink);
+    text-align: center;
+    padding: 7rem 4rem;
+  }
+  .testimonial-quote {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.4rem, 2.5vw, 2rem);
+    font-style: italic; color: var(--white);
+    max-width: 800px; margin: 0 auto 2rem;
+    line-height: 1.5;
+  }
+  .testimonial-author {
+    font-size: 0.85rem; color: var(--muted);
+    letter-spacing: 0.1em; text-transform: uppercase;
+  }
+  .testimonial-stars { color: var(--accent); font-size: 1.1rem; margin-bottom: 1.5rem; }
+
+  /* CTA */
+  .cta-section {
+    background: var(--accent);
+    padding: 6rem 4rem;
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 3rem; flex-wrap: wrap;
+  }
+  .cta-section .section-title { color: var(--white); margin-bottom: 0.5rem; }
+  .cta-section p { color: rgba(253,250,245,0.8); font-size: 1rem; }
+  .btn-white {
+    background: var(--white); color: var(--accent);
+    padding: 0.9rem 2.2rem; border: none; border-radius: 2px;
+    font-size: 0.9rem; font-weight: 500; cursor: pointer;
+    text-decoration: none; display: inline-block;
+    transition: background 0.2s, transform 0.15s;
+    white-space: nowrap;
+  }
+  .btn-white:hover { background: var(--sand); transform: translateY(-1px); }
+
+  /* FOOTER */
+  footer {
+    background: var(--ink); color: rgba(253,250,245,0.6);
+    padding: 4rem 4rem 2rem;
+  }
+  .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 3rem; margin-bottom: 3rem; }
+  .footer-brand .nav-logo { color: var(--white); display: block; margin-bottom: 1rem; }
+  .footer-brand p { font-size: 0.88rem; line-height: 1.7; max-width: 260px; }
+  .footer-col h4 { color: var(--white); font-size: 0.75rem; font-weight: 500; letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 1rem; }
+  .footer-col ul { list-style: none; }
+  .footer-col ul li { margin-bottom: 0.6rem; }
+  .footer-col ul a { color: rgba(253,250,245,0.6); text-decoration: none; font-size: 0.88rem; transition: color 0.2s; }
+  .footer-col ul a:hover { color: var(--white); }
+  .footer-bottom { border-top: 1px solid rgba(253,250,245,0.1); padding-top: 2rem; display: flex; justify-content: space-between; align-items: center; font-size: 0.8rem; flex-wrap: wrap; gap: 1rem; }
+  .footer-bottom a { color: rgba(253,250,245,0.5); text-decoration: none; }
+  .footer-bottom a:hover { color: var(--white); }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    nav { padding: 1rem 2rem; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; }
+    .hero-image { min-height: 50vw; }
+    section { padding: 5rem 2rem; }
+    .trips-grid { grid-template-columns: 1fr; }
+    .trip-card.featured { grid-column: span 1; }
+    .why-grid { grid-template-columns: 1fr 1fr; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .cta-section { flex-direction: column; align-items: flex-start; }
+    footer { padding: 3rem 2rem 1.5rem; }
+  }
+
+  @media (max-width: 600px) {
+    .hero-text { padding: 3rem 2rem; }
+    .why-grid { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAVEGACIÓ -->
+<nav>
+  <a href="#" class="nav-logo">3E<span>.</span></a>
+  <ul class="nav-links">
+    <li><a href="#viatges">Viatges</a></li>
+    <li><a href="#nosaltres">Per què nosaltres</a></li>
+    <li><a href="#contacte">Contacte</a></li>
+    <li><a href="#contacte" class="nav-cta">Reserva ara</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" style="padding: 0;">
+  <div class="hero-text">
+    <p class="hero-eyebrow">Agència de viatges des de 2026</p>
+    <h1 class="hero-title">Cada viatge,<br>una <em>història</em><br>que expliques.</h1>
+    <p class="hero-subtitle">Dissenyem experiències a mida per a qui vol descobrir el món de manera autèntica. No vendem paquets: construïm aventures.</p>
+    <div class="hero-actions">
+      <a href="#viatges" class="btn-primary">Veure destinacions</a>
+      <a href="#nosaltres" class="btn-ghost">Com treballem</a>
+    </div>
+  </div>
+  <div class="hero-image">
+    <div class="hero-image-inner">
+      <div class="hero-illustration">
+        <svg width="400" height="400" viewBox="0 0 400 400" fill="none">
+          <circle cx="200" cy="200" r="180" stroke="white" stroke-width="1" stroke-dasharray="8 6"/>
+          <circle cx="200" cy="200" r="120" stroke="white" stroke-width="1" stroke-dasharray="4 8"/>
+          <circle cx="200" cy="200" r="60" stroke="white" stroke-width="1"/>
+          <line x1="20" y1="200" x2="380" y2="200" stroke="white" stroke-width="0.5"/>
+          <line x1="200" y1="20" x2="200" y2="380" stroke="white" stroke-width="0.5"/>
+          <ellipse cx="200" cy="200" rx="180" ry="80" stroke="white" stroke-width="0.5"/>
+        </svg>
+      </div>
+      <div class="hero-badges">
+        <span class="badge">✈ 42 destinacions</span>
+        <span class="badge">★ 4.9 valoració</span>
+        <span class="badge">♻ Turisme responsable</span>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">3.200+</div>
+        <div class="hero-stat-label">viatgers satisfets</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VIATGES -->
+<section class="trips" id="viatges">
+  <p class="section-label">Destinacions seleccionades</p>
+  <h2 class="section-title">Viatges que marquen.<br>Llocs que recorden.</h2>
+  <p class="section-desc">Hem escollit cinc propostes molt diferents entre si. Perquè els viatgers també ho som.</p>
+
+  <div class="trips-grid">
+
+    <!-- VIATGE 1: JAPÓ - FEATURED -->
+    <div class="trip-card featured">
+      <div class="trip-img-placeholder dest-4">
+        <img src="https://cdn.phototourl.com/free/2026-06-16-3630639c-f04c-4b55-a61f-141f38b4f0ba.png" style="width: 100%; height: 100%; object-fit: contain;">
+      </div>
+      <div class="trip-body">
+        <span class="trip-tag">Més sol·licitat</span>
+        <p class="trip-region">Lisboa, Portugal</p>
+        <h3 class="trip-name">Lisboa: activitats per a no parar</h3>
+        <p class="trip-desc">Descobreix els barris colorits, els miradouros panoràmics i la delicatessen gastronòmica de Lisboa, on cada carrer compta una història. Un viatge que combina tradició, modernitat i la hospitalitat portuguesa en només 6 dies.</p>
+        <div class="trip-meta">
+          <span class="trip-duration">🕐 6 dies</span>
+          <span class="trip-price">Des de 671,01 € <span>/ persona</span></span>
+        </div>
+        <a href="https://canva.link/lisboa-plan" target="_blank" style="display: inline-block; padding: 12px 28px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 13px; font-weight: 600; letter-spacing: 0.5px; text-decoration: none; text-transform: uppercase; color: #1d1d1f; background: linear-gradient(135px, rgba(255, 255, 255, 0.5) 0%, rgba(255, 255, 255, 0.1) 100%); border: 1px solid rgba(255, 255, 255, 0.6); border-radius: 16px; backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05), inset 0 1px 2px rgba(255, 255, 255, 0.8), inset 0 -4px 10px rgba(255, 255, 255, 0.3); cursor: pointer; margin-top: 15px;">
+    Descobrir viatge
+</a>
+      </div>
+    </div>
+
+    <!-- VIATGE 2: MARROC -->
+    <div class="trip-card">
+      <div class="trip-img-placeholder dest-6">
+        <img src="https://cdn.phototourl.com/free/2026-06-16-be57ee69-d866-4423-9316-0a1d1cbebc75.png" style="width: 100%; height: 100%; object-fit: contain;">
+      </div>
+      <div class="trip-body">
+        <p class="trip-region">Mediterrani . Europa</p>
+        <h3 class="trip-name">Creuer: Mar Mediterrani</h3>
+        <p class="trip-desc">Creuer pel Mediterrani que creua molts horitzonts i fronteres.</p>
+        <div class="trip-meta">
+          <span class="trip-duration">🕐 8 dies</span>
+          <span class="trip-price">Des de 688 € <span>/ persona</span></span>
+        </div>
+        <a href="https://canva.link/creuer-ruben" target="_blank" style="display: inline-block; padding: 12px 28px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 13px; font-weight: 600; letter-spacing: 0.5px; text-decoration: none; text-transform: uppercase; color: #1d1d1f; background: linear-gradient(135px, rgba(255, 255, 255, 0.5) 0%, rgba(255, 255, 255, 0.1) 100%); border: 1px solid rgba(255, 255, 255, 0.6); border-radius: 16px; backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05), inset 0 1px 2px rgba(255, 255, 255, 0.8), inset 0 -4px 10px rgba(255, 255, 255, 0.3); cursor: pointer; margin-top: 15px;">
+    Descobrir viatge
+</a>
+      </div>
+    </div>
+
+    <!-- VIATGE 3: Ainara -->
+    <div class="trip-card">
+      <div class="trip-img-placeholder dest-1">
+        <img src="https://cdn.phototourl.com/free/2026-06-16-bed0cd20-3acb-4ab6-8e75-b92fa54481fd.png" style="width: 100%; height: 100%; object-fit: contain;">
+      </div>
+      <div class="trip-body">
+        <p class="trip-region">Creuer Mediterrani . Europa</p>
+        <h3 class="trip-name">Ruta Europoea</h3>
+        <p class="trip-desc">Ruta en creuer per les ciutats del meditarrani mes importants.</p>
+        <div class="trip-meta">
+          <span class="trip-duration">🕐 8 dies</span>
+          <span class="trip-price">Des de 833 € <span>/ persona</span></span>
+        </div>
+        <a href="https://canva.link/creuer-ainara" target="_blank" style="display: inline-block; padding: 12px 28px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 13px; font-weight: 600; letter-spacing: 0.5px; text-decoration: none; text-transform: uppercase; color: #1d1d1f; background: linear-gradient(135px, rgba(255, 255, 255, 0.5) 0%, rgba(255, 255, 255, 0.1) 100%); border: 1px solid rgba(255, 255, 255, 0.6); border-radius: 16px; backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05), inset 0 1px 2px rgba(255, 255, 255, 0.8), inset 0 -4px 10px rgba(255, 255, 255, 0.3); cursor: pointer; margin-top: 15px;">
+    Descobrir viatge
+</a>
+      </div>
+    </div>
+
+    <!-- VIATGE 4: Carla Sans -->
+    <div class="trip-card">
+      <div class="trip-img-placeholder dest-2">
+        <img src="https://cdn.phototourl.com/free/2026-06-17-11e9744e-33d6-4cb3-8b6d-b9bd7eb252dd.png" style="width: 100%; height: 100%; object-fit: contain;">
+      </div>
+      <div class="trip-body">
+        <span class="trip-tag">Nou</span>
+        <p class="trip-region">Granada . Espanya</p>
+        <h3 class="trip-name">Granada</h3>
+        <p class="trip-desc">Un viatge inoblidable a Granada ple de màgia andalusa, passejades per l'Albaicín i la impressionant bellesa de l'Alhambra.</p>
+        <div class="trip-meta">
+          <span class="trip-duration">🕐 6 dies</span>
+          <span class="trip-price">Des de 470,5 € <span>/ persona</span></span>
+        </div>
+        <a href="https://canva.link/granada-plan" target="_blank" style="display: inline-block; padding: 12px 28px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 13px; font-weight: 600; letter-spacing: 0.5px; text-decoration: none; text-transform: uppercase; color: #1d1d1f; background: linear-gradient(135px, rgba(255, 255, 255, 0.5) 0%, rgba(255, 255, 255, 0.1) 100%); border: 1px solid rgba(255, 255, 255, 0.6); border-radius: 16px; backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05), inset 0 1px 2px rgba(255, 255, 255, 0.8), inset 0 -4px 10px rgba(255, 255, 255, 0.3); cursor: pointer; margin-top: 15px;">
+    Descobrir viatge
+</a>
+      </div>
+    </div>
+
+    <!-- VIATGE 5: ETIÒPIA -->
+    <div class="trip-card">
+      <div class="trip-img-placeholder dest-1">
+        <img src="https://cdn.phototourl.com/free/2026-06-17-ee525aa7-d427-4a47-812b-3ab1d822c505.png" style="width: 100%; height: 100%; object-fit: contain;">
+      </div>
+      <div class="trip-body">
+        <span class="trip-tag">Exclusiu</span>
+        <p class="trip-region">Italia</p>
+        <h3 class="trip-name">Palermo</h3>
+        <p class="trip-desc">Un recorregut vibrant per Palermo que combina el caos fascinant dels seus mercats històrics, la grandiositat de la seva arquitectura arabonormanda i el sabor autèntic del millor street food de Sicília.</p>
+        <div class="trip-meta">
+          <span class="trip-duration">🕐 6 dies</span>
+          <span class="trip-price">Des de 448 € <span>/ persona</span></span>
+        </div>
+        <a href="https://canva.link/palermo-plan" target="_blank" style="display: inline-block; padding: 12px 28px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 13px; font-weight: 600; letter-spacing: 0.5px; text-decoration: none; text-transform: uppercase; color: #1d1d1f; background: linear-gradient(135px, rgba(255, 255, 255, 0.5) 0%, rgba(255, 255, 255, 0.1) 100%); border: 1px solid rgba(255, 255, 255, 0.6); border-radius: 16px; backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05), inset 0 1px 2px rgba(255, 255, 255, 0.8), inset 0 -4px 10px rgba(255, 255, 255, 0.3); cursor: pointer; margin-top: 15px;">
+    Descobrir viatge
+</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- PER QUÈ NOSALTRES -->
+<section class="why" id="nosaltres">
+  <p class="section-label">La nostra manera de fer</p>
+  <h2 class="section-title">Viatjar bé és<br>una qüestió d'actitud.</h2>
+  <div class="why-grid">
+    <div class="why-item">
+      <div class="why-num">25+</div>
+      <h3 class="why-title">Anys d'experiència</h3>
+      <p class="why-desc">Des de 2026 organitzant viatges que van més enllà del turisme convencional. Coneixem els racons i les persones.</p>
+    </div>
+    <div class="why-item">
+      <div class="why-num">A mida</div>
+      <h3 class="why-title">Cada viatge és únic</h3>
+      <p class="why-desc">Dissenyem el teu viatge des de zero. Escoltes els teus interessos, el teu ritme i el teu pressupost, i construïm junts l'itinerari.</p>
+    </div>
+    <div class="why-item">
+      <div class="why-num">24/7</div>
+      <h3 class="why-title">Suport constant</h3>
+      <p class="why-desc">Mentre viatges, tens un telèfon directe amb el nostre equip. Imprevistos, canvis, dubtes: estem aquí.</p>
+    </div>
+    <div class="why-item">
+      <div class="why-num">♻</div>
+      <h3 class="why-title">Turisme responsable</h3>
+      <p class="why-desc">Treballem amb allotjaments locals i guies de la comunitat. El viatge ha de deixar quelcom bo al lloc que visites.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONI -->
+<div class="testimonial">
+  <div class="testimonial-stars">★★★★★</div>
+  <p class="testimonial-quote">"Portàvem anys dient 'algun dia anarem al Japó'. En 3E van fer que aquell somni es convertís en dues setmanes que no oblidarem mai. I ho van fer sense que haguéssim de pensar en res."</p>
+  <p class="testimonial-author">— Marta i Jordi, Barcelona · Tardor 2023</p>
+</div>
+
+<!-- CTA -->
+<div class="cta-section" id="contacte">
+  <div>
+    <h2 class="section-title">Comencem a planificar<br>el teu proper viatge.</h2>
+    <p>Explica'ns quin somni tens i en fem una proposta sense compromís.</p>
+  </div>
+  <a href="mailto:adria.sanahuja@insvila-seca.cat" class="btn-white">Escriu-nos ara →</a>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="#" class="nav-logo">3E<span style="color:var(--accent)">.</span></a>
+      <p>Agència de viatges especialitzada en experiències autèntiques i sostenibles arreu del món.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Destinacions</h4>
+      <ul>
+        <li><a href="#">Àsia</a></li>
+        <li><a href="#">Àfrica</a></li>
+        <li><a href="#">Amèrica</a></li>
+        <li><a href="#">Europa</a></li>
+        <li><a href="#">Oceania</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Empresa</h4>
+      <ul>
+        <li><a href="#">Qui som</a></li>
+        <li><a href="#">El nostre mètode</a></li>
+        <li><a href="#">Blog de viatges</a></li>
+        <li><a href="#">Sostenibilitat</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contacte</h4>
+      <ul>
+        <li><a href="mailto:adria.sanahuja@insvila-seca.cat">adria.sanahuja@insvila-seca.cat</a></li>
+        <li><a href="tel:+34932000000">+34 932 000 000</a></li>
+        <li><a href="#">C/ Provença 187, Barcelona</a></li>
+        <li><a href="#">Instagram</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 3E Agència de Viatges S.L. · Tots els drets reservats</span>
+    <div style="display:flex; gap:1.5rem;">
+      <a href="#">Privacitat</a>
+      <a href="#">Condicions</a>
+      <a href="#">Avís legal</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
